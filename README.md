@@ -18,8 +18,8 @@ when `main` changes. To use a newer qlang, change `QLANG_VERSION` (a release tha
 
 The site is published once per version of qlang, side by side: `/1.0/fr/…`, …, `/1.9/…`. `/latest/…` and the
 addresses from before the versions (`/fr/…`) redirect to the latest. `versions.json` lists them (name,
-qlang and std releases, `stable` / `archived` / `next`) and is read by the selector in the header and by the
-banner of an old version. `npm run build:versions` builds each one with its own pair of releases (sync,
+qlang release, `stable` / `archived` / `next`) and is read by the selector in the header and by the
+banner of an old version. `npm run build:versions` builds each one with its own qlang release (sync,
 `check-content`, `verify-lessons`, Astro, search index) into `site/`; `SITE_BASE=/qlang-learn/` for GitHub
 Pages, `VERSIONS_FILE=…` for another list, `npm run build:versions -- 1.0` for some versions only, and
 `npm run serve:versions` to look at `site/` (http://127.0.0.1:4322/). `npm run build` still builds the
@@ -28,9 +28,9 @@ single version of `QLANG_VERSION`, with no selector.
 The lessons and exercises are written for the latest version. A version with a `"source"` (a git ref such as
 `site-1.0`) takes its hand-written folders (`content/`) from that ref, so its English translation
 matches its French source; the code of the site is always the current one. `latest` in `versions.json` must
-agree with `QLANG_VERSION` / `STD_VERSION`.
+agree with `QLANG_VERSION`.
 
-The versions are changed by hand (`versions.json`, `QLANG_VERSION`, `STD_VERSION`): qlang does not tell this repository
+The versions are changed by hand (`versions.json`, `QLANG_VERSION`): qlang does not tell this repository
 about its releases any more. The documentation (language, library, packages, reference) is not here: it lives on the
 documentation site (https://doc.easyweb-quality.fr).
 
