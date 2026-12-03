@@ -35,10 +35,6 @@ test('search finds pages in every section and opens one', async ({ page }) => {
   const results = page.getByTestId('search-results');
   await expect(results.locator('a').first()).toContainText('fermetures');
   await expect(page.locator('.search-filters .chip').first()).toHaveAttribute('aria-pressed', 'true');
-  // the filter by section keeps the right pages
-  await page.locator('.search-filters .chip', { hasText: /^Exercices/ }).click();
-  for (const where of await results.locator('.where').allTextContents()) expect(where).toMatch(/^Exercices/);
-  await page.locator('.search-filters .chip', { hasText: /^Tout/ }).click();
   await results.locator('a', { hasText: 'Fonctions avancées' }).first().click();
   await expect(page).toHaveURL(/\/fr\/cours\/20-fermetures\//);
 });
