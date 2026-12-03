@@ -47,7 +47,7 @@ if (dialog) {
   function renderFilters(counts) {
     filtersBox.replaceChildren();
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
-    for (const [id, label, count] of [['', text('search.all'), total], ...['cours', 'exercices', 'docs'].filter((s) => counts[s]).map((s) => [s, text(`section.${s}`), counts[s]])]) {
+    for (const [id, label, count] of [['', text('search.all'), total], ...['cours', 'exercices'].filter((s) => counts[s]).map((s) => [s, text(`section.${s}`), counts[s]])]) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';

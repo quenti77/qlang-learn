@@ -4,9 +4,6 @@ name: Deploy
 on:
   push:
     branches: [main]
-  # qlang's workflow `next` sends this when main changes: the version "next" is rebuilt
-  repository_dispatch:
-    types: [qlang-next]
   workflow_dispatch:
 
 permissions:
