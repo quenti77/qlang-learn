@@ -11,8 +11,8 @@
 //   CACHE_DIR=.cache/versions …                  # an archived version is not rebuilt while nothing it depends on changed
 //   SITE_ORIGIN=https://owner.github.io …        # adds <link rel="canonical"> to the pages (see below)
 //
-// The version `next` (status "next", qlang "next", std "next") is qlang and qlang-std as they are on main; the checks of
-// its lessons only warn. A version is built with the pair (qlang, std) it names; the text written by hand (lessons, exercises,
+// The version `next` (status "next", qlang "next") is qlang as it is on main; the checks of
+// its lessons only warn. A version is built with the qlang release it names; the text written by hand (lessons, exercises,
 // pages of the site, English translation of the reference) is the one of the working tree, unless the
 // version has a "source" (a git ref such as site-1.0): the hand-written folders are then taken from it.
 import fs from 'node:fs';
@@ -43,8 +43,8 @@ for (const v of manifest.versions) {
 }
 const latest = manifest.versions.find((v) => v.name === manifest.latest);
 const pinned = (file) => fs.readFileSync(path.join(root, file), 'utf8').trim();
-if (!latest.source && (latest.qlang !== pinned('QLANG_VERSION') || latest.std !== pinned('STD_VERSION'))) {
-  fail(`versions.json says ${latest.name} is qlang ${latest.qlang} / std ${latest.std}, but QLANG_VERSION / STD_VERSION say ${pinned('QLANG_VERSION')} / ${pinned('STD_VERSION')}: change both together`);
+if (!latest.source && latest.qlang !== pinned('QLANG_VERSION')) {
+  fail(`versions.json says ${latest.name} is qlang ${latest.qlang}, but QLANG_VERSION says ${pinned('QLANG_VERSION')}: change both together`);
 }
 
 function run(command, args, cwd, env, { warnOnly = false } = {}) {
@@ -102,7 +102,7 @@ function cacheKey(v) {
 if (only.length === 0) fs.rmSync(out, { recursive: true, force: true }); // a version taken off the list is gone
 fs.mkdirSync(out, { recursive: true });
 for (const v of manifest.versions.filter((x) => only.length === 0 || only.includes(x.name))) {
-  console.log(`\n=== ${v.name}: qlang ${v.qlang}, std ${v.std}${v.source ? `, text of ${v.source}` : ''}`);
+  console.log(`\n=== ${v.name}: qlang ${v.qlang}${v.source ? `, text of ${v.source}` : ''}`);
   // an archived version is rebuilt only when what it depends on changed
   const cached = process.env.CACHE_DIR && v.status === 'archived' ? path.resolve(root, process.env.CACHE_DIR, `${v.name}-${cacheKey(v)}`) : null;
   const target = path.join(out, v.name);
@@ -116,7 +116,6 @@ for (const v of manifest.versions.filter((x) => only.length === 0 || only.includ
   const env = {
     ...process.env,
     QLANG_VERSION: v.qlang,
-    STD_VERSION: v.std,
     BASE_PATH: `${siteBase}${v.name}/`,
     SITE_BASE: siteBase,
     SITE_VERSION: v.name,
