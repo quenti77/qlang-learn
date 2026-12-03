@@ -7,12 +7,11 @@ test('the home page groups the lessons in parts', async ({ page }) => {
   expect(await page.locator('.lesson-list a[data-lesson-link]').count()).toBeGreaterThanOrEqual(31);
 });
 
-test('a lesson shows where it is: breadcrumb, menu of its part, outline, related documentation', async ({ page }) => {
+test('a lesson shows where it is: breadcrumb, menu of its part, outline', async ({ page }) => {
   await page.goto('/fr/cours/16-traits/');
   await expect(page.locator('.breadcrumb')).toContainText('Types et objets');
   await expect(page.locator('.toc a[aria-current="page"]')).toContainText('Les traits');
   await expect(page.locator('.toc details.toc-part[open] a[aria-current="page"]')).toHaveCount(1);
-  await expect(page.locator('.related a')).toContainText(['Traits et surcharge d’opérateurs'].map((t) => t.replace('’', "'")));
   const outline = page.locator('.outline');
   if (await outline.isVisible()) await expect(outline.locator('a').first()).toBeVisible();
 });
@@ -27,12 +26,6 @@ test('a lesson is marked read once its end was reached, and the home page offers
   await expect(page.locator('.part-progress').first()).toHaveText(/^1\/8$/);
 });
 
-test('the documentation page links back to the lessons', async ({ page }) => {
-  await page.goto('/fr/docs/19-traits-et-surcharge-doperateurs/');
-  await expect(page.locator('.related a').first()).toBeVisible();
-  await expect(page.locator('.breadcrumb')).toContainText('Types et objets');
-});
-
 test('search finds pages in every section and opens one', async ({ page }) => {
   await page.goto('/fr/cours/01-premiers-pas/');
   await page.keyboard.press('/');
@@ -43,8 +36,8 @@ test('search finds pages in every section and opens one', async ({ page }) => {
   await expect(results.locator('a').first()).toContainText('fermetures');
   await expect(page.locator('.search-filters .chip').first()).toHaveAttribute('aria-pressed', 'true');
   // the filter by section keeps the right pages
-  await page.locator('.search-filters .chip', { hasText: /^Documentation/ }).click();
-  for (const where of await results.locator('.where').allTextContents()) expect(where).toMatch(/^Documentation/);
+  await page.locator('.search-filters .chip', { hasText: /^Exercices/ }).click();
+  for (const where of await results.locator('.where').allTextContents()) expect(where).toMatch(/^Exercices/);
   await page.locator('.search-filters .chip', { hasText: /^Tout/ }).click();
   await results.locator('a', { hasText: 'Fonctions avancées' }).first().click();
   await expect(page).toHaveURL(/\/fr\/cours\/20-fermetures\//);
